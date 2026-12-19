@@ -226,13 +226,12 @@ Before `tools/list`, fetch the server's identity (SPIFFE) and the manifest + att
 
 ### Combine with Existing Controls
 
-Run after authenticity is established:
-- **[SAF-M-37](../SAF-M-37/README.md)** Metadata Sanitization
-- **[SAF-M-38](../SAF-M-38/README.md)** Schema Validation  
-- **[SAF-M-43](../SAF-M-43/README.md)** Steganography Scanner
-- **[SAF-M-44](../SAF-M-44/README.md)** Behavioral Monitoring
+A signed tool description can still contain unsafe instructions. After verifying the manifest, validate each tool descriptor against the MCP schema and apply the following controls.
 
-This layered approach ensures both authenticity (who published it) and content safety (what it contains).
+- **[SAF-M-4](../SAF-M-4/README.md)** Unicode Sanitization and Filtering
+- **[SAF-M-5](../SAF-M-5/README.md)** Content Sanitization
+- **[SAF-M-10](../SAF-M-10/README.md)** Automated Scanning
+- **[SAF-M-11](../SAF-M-11/README.md)** Behavioral Monitoring
 
 ---
 
@@ -314,8 +313,8 @@ When tools call third-party APIs, consider **OAuth 2.0 DPoP (RFC 9449)** to bind
 ## References
 
 ### SAF-MCP Framework
-- [SAF-MCP Repository](https://github.com/SAF-MCP/saf-mcp) - Overview & technique index (for T1001 and related TTPs)
-- [SAF-MCP Pull Requests](https://github.com/SAF-MCP/saf-mcp/pulls) - Related mitigations (SAF-M-37/38/39/40/41/42/43/44)
+- [Active Technique Catalog](../../README.md#active-technique-catalog)
+- [Mitigation Catalog](../../MITIGATIONS.md#mitigation-catalog)
 
 ### Standards & Specifications
 - [in-toto Attestation Framework](https://in-toto.io/docs/specs/) - Attestation format and DSSE signing
